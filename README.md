@@ -7,6 +7,9 @@ Starting with basic marching cubes and visualization for debugging and future de
 
 This example is using two material scissors with plastic handles.
 
+### PCB
+![Screenshot](README/ESP32_OV5640_PCB.png)
+
 ### Blades
 ![Screenshot](README/scissorsBlades.png)
 

@@ -1,4 +1,4 @@
-add_library(PolygonizeVolume STATIC
+add_executable(PolygonizeVolume
 	main.cpp
 	ioData.cpp
 	ioData.h
@@ -8,6 +8,8 @@ target_include_directories(PolygonizeVolume PRIVATE
 	${CMAKE_SOURCE_DIR}/PolygonizeVolume
 	${CMAKE_SOURCE_DIR}/MarchingCubes
 )
+
+target_link_libraries(PolygonizeVolume PRIVATE MarchingCubesLib)
 
 if(WIN32)
     set_target_properties(PolygonizeVolume PROPERTIES

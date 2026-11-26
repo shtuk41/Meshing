@@ -67,19 +67,21 @@ int main()
 	//std::string volumeFile(R"(D:\Files\CTLab\SaveVolumeToFile\volumeHeader.uint16_scv)");
 	//std::string volumeFile(R"(D:\Files\Cesars\Scissors_Test 2025-7-2 15-11-21.uint16_scv)");
 	//std::string volumeFile(R"(D:\Files\Cesars\BostonSci_109134204_F 2025-8-14 11-39-3.uint16_scv)");
+	std::string volumeFile(R"(D:\Files\Cesars\ESP32S3_52um_Scan1 2026-11-19 9-42-31.uint16_scv)");
+	//std::string volumeFile(R"(D:\Files\Cesars\OV5640_66um_Scan1 2026-11-19 10-1-34.uint16_scv)");
 
-	//VolumeData vd(volumeFile);
- 	//vd.fillBuffer();
+	VolumeData vd(volumeFile);
+ 	vd.fillBuffer();
 
 	//std::cout << vd.getHeaderString() << std::endl;
 
-	//std::vector<unsigned char> buffer = vd.getVolumeDataTex();
+	std::vector<unsigned char> buffer = vd.getVolumeDataTex();
 
-	//auto header = vd.getHeader();
+	auto header = vd.getHeader();
 
-	//const int width = header->recoX;
-	//const int height = header->recoY;
-	//const int depth = header->recoZ;
+	const int width = header->recoX;
+	const int height = header->recoY;
+	const int depth = header->recoZ;
 
 	//size_t dstIdx = x + width * (y + height * z);
 
@@ -127,7 +129,7 @@ int main()
 					buffer[z * N * N + y * N + x] = 255;
 			}
 		}
-	}*/
+	}
 
 	int NX = 32;
 	int NY = 22;
@@ -176,12 +178,12 @@ int main()
 
 	const float voxSizeX = 5;
 	const float voxSizeY = 5;
-	const float voxSizeZ = 5; 
+	const float voxSizeZ = 5; */
 
 
-	//const float voxSizeX = static_cast<float>(header->voxSizeX);
-	//const float voxSizeY = static_cast<float>(header->voxSizeY);
-	//const float voxSizeZ = static_cast<float>(header->voxSizeZ);
+	const float voxSizeX = static_cast<float>(header->voxSizeX);
+	const float voxSizeY = static_cast<float>(header->voxSizeY);
+	const float voxSizeZ = static_cast<float>(header->voxSizeZ);
 
 	unsigned int bufferSize = static_cast<unsigned int>(buffer.size());
 
@@ -233,7 +235,7 @@ int main()
 				cell.push_back({ aindex6, usIndex6 });
 				cell.push_back({ aindex7, usIndex7 });
 
-				std::pair<unsigned short, unsigned short> innerRange = { 100,300 };
+				std::pair<unsigned short, unsigned short> innerRange = { 56, 500 };
 				//std::pair<unsigned short, unsigned short> innerRange = { 100,120 };
 				int cornerSet{ 0 };
 
